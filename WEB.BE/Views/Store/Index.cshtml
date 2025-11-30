@@ -1,0 +1,39 @@
+﻿@model IEnumerable<WEB.BE.Models.Product>
+@{
+    ViewBag.Title = "Sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<hr />
+
+<!-- Danh sách sản phẩm -->
+<div class="row">
+    @foreach (var p in Model)
+    {
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm">
+
+                <img src="@Url.Content("~/Content/images/" + p.ProductImage)"
+                     class="card-img-top" style="height:180px; object-fit:cover;" />
+
+                <div class="card-body text-center">
+                    <h5 class="card-title">@p.ProductName</h5>
+                    <p class="text-danger fw-bold">@p.ProductPrice.ToString("N0") đ</p>
+
+                    <a href="@Url.Action("ProductDetail", "Home", new { id = p.ProductID })"
+                       class="btn btn-primary btn-sm">
+                        Xem chi tiết
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <h4 class="text-danger text-center mt-4">
+        Không tìm thấy sản phẩm nào phù hợp!
+    </h4>
+}
+

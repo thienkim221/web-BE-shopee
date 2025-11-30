@@ -1,0 +1,82 @@
+﻿@model WEB.BE.Models.ViewModels.HomeProductVM
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- 🔶 TOP BANNER -->
+<div class="container mt-4">
+    <div class="row" style="height:600px;">
+        <!-- chỉnh chiều cao khối -->
+        <!-- BANNER TRÁI -->
+        <div class="col-md-8" style="height:100%;">
+            <img src="~/Content/Images/banne1.png"
+                 class="w-100"
+                 style="height:100%; object-fit:cover;" />
+        </div>
+
+        <!-- 2 BANNER PHẢI -->
+        <div class="col-md-4 d-flex flex-column" style="height:100%;">
+
+            <img src="~/Content/Images/banner2.jpeg"
+                 class="w-100 mb-3"
+                 style="height:50%; object-fit:cover;" />
+
+            <img src="~/Content/Images/banner1.png"
+                 class="w-100"
+                 style="height:50%; object-fit:cover;" />
+
+        </div>
+    </div>
+</div>
+
+<!-- 🔶 SHOPEE MALL -->
+<div class="container mt-4">
+    @if (Model.FeaturedProducts != null && Model.FeaturedProducts.Any())
+    {
+        @Html.Partial("_PVFeaturedProduct", Model.FeaturedProducts)
+    }
+    else
+    {
+        <p class="text-muted">Không có sản phẩm nổi bật.</p>
+    }
+</div>
+
+<!-- 🔶 DANH MỤC + TẤT CẢ SẢN PHẨM (giống Shopee) -->
+<div class="container mt-5">
+
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <div class="col-12 col-md-2">
+            <h6 class="fw-bold mb-3">Tất Cả Danh Mục</h6>
+            <div class="list-group">
+                @foreach (var cat in Model.Categories)
+                {
+                    <a href="/Home/ProductByCategory/@cat.CategoryID"
+                       class="list-group-item">
+                        @cat.CategoryName
+                    </a>
+                }
+            </div>
+
+
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+        <div class="col-12 col-md-10">
+
+
+
+            <!-- PRODUCT GRID -->
+            @Html.Partial("_PVNewProduct", Model)
+
+        </div>
+
+    </div>
+
+</div>

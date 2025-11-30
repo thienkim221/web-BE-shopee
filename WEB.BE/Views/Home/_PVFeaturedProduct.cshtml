@@ -1,0 +1,40 @@
+﻿@model IEnumerable<WEB.BE.Models.Product>
+
+@* Dùng để hiển thị danh sách sản phẩm dưới dạng slider *@
+@if (Model != null && Model.Any())
+{
+    <h4 class="mt-4 text-danger">SẢN PHẨM NỔI BẬT</h4>
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    @* Logic hiển thị ảnh (giả định đã được xử lý trong View này) *@
+                    @{
+                        string img = item.ProductImage;
+
+                        if (string.IsNullOrEmpty(img))
+                        {
+                            img = Url.Content("~/Content/images/no-image.png");
+                        }
+                        else if (!img.StartsWith("http"))
+                        {
+                            img = Url.Content("~/Content/images/" + img);
+                        }
+                    }
+                    <a href="@Url.Action("ProductDetail", "Home", new { id = item.ProductID })">
+                        <img src="@img" class="card-img-top" alt="@item.ProductName" style="height: 200px; object-fit: cover;">
+                    </a>
+
+                    <div class="card-body">
+                        <h6 class="card-title">@item.ProductName</h6>
+                        <p class="card-text text-danger fw-bold">
+                            @item.ProductPrice.ToString("N0") ₫
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+}
